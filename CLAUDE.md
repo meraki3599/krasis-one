@@ -4,7 +4,7 @@ Frontend-only, high-fidelity prototype of Krasis One ("Your whole growth team, i
 
 This folder is self-contained. The repository root is the live krasis.in studio site (static HTML) — never touch files outside `krasis-one/` for this project.
 
-**Status:** Phase 1 in progress, Gallery OS design system (brief v2). Built: wallpapers, tokens, smoked glass, desktop window manager (menu bar, main window + sidebar with counts/usage, side windows, toolbar dock, Talk-to-Krasis-One bar, ⌘K), Home, Chat with agent simulator + agent graph, mobile shell. Next: Approvals, Inbox, Bookings screens.
+**Status:** Phase 1 in progress, Gallery OS design system (brief v2). Built: wallpapers, tokens, smoked glass, desktop window manager (menu bar, main window + sidebar with counts/usage, side windows, toolbar dock, Talk-to-Krasis-One bar, ⌘K), Home, Chat with agent simulator + agent graph, mobile shell. Approvals, Inbox (take-over, 24h window, customer panel) and Bookings (drag timeline, list, detail) built. Next: Orders, Customers, Campaigns.
 
 ## Stack
 Next.js (App Router) · React · TypeScript strict · Tailwind v4 over CSS-variable tokens · Radix primitives (restyled) · Motion · GSAP + ScrollTrigger + Lenis (marketing + demo sites only) · Zustand + persist (mock DB) · TanStack Query · zod · visx · lucide-react · date-fns + @date-fns/tz (Asia/Kolkata) · next-intl (EN/HI/MR, no locale routing) · Vitest · Playwright.

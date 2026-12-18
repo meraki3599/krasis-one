@@ -8,7 +8,7 @@ export type Tone = "neutral" | "accent" | "success" | "warning" | "danger" | "in
 
 const tones: Record<Tone, string> = {
   neutral: "bg-white/[0.07] text-ink-2 ring-white/[0.08]",
-  accent: "bg-accent-tint text-accent-200 ring-accent/20",
+  accent: "bg-accent-tint text-accent-text ring-accent/25",
   success: "bg-success-tint text-success ring-success/20",
   warning: "bg-warning-tint text-warning ring-warning/20",
   danger: "bg-danger-tint text-danger ring-danger/20",
@@ -48,7 +48,7 @@ export function Chip({
   const cls = cn(
     "inline-flex items-center gap-1.5 rounded-full font-medium whitespace-nowrap ring-1 ring-inset",
     size === "sm" ? "h-6 px-2.5 text-12" : "h-8 px-3 text-13",
-    selected ? "bg-accent/90 text-accent-ink ring-accent-200/50" : tones[tone],
+    selected ? "bg-accent/90 text-accent-ink ring-accent/50" : tones[tone],
     onClick && "cursor-pointer transition-[transform,background-color] duration-200 [transition-timing-function:var(--k1-ease-spring)] hover:brightness-125 active:scale-95",
     className,
   );

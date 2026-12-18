@@ -25,7 +25,7 @@ export function Sparkline({
   data,
   width = 160,
   height = 48,
-  color = "#ffb547",
+  color = "#f2683c",
   label,
   className,
 }: {

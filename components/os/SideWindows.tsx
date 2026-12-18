@@ -67,7 +67,7 @@ function LatestRun() {
   );
 }
 
-function NewBooking() {
+export function NewBooking({ onDone }: { onDone?: () => void } = {}) {
   const toast = useToast();
   const add = useDemo((s) => s.addBooking);
   const close = useWindows((s) => s.close);
@@ -86,7 +86,7 @@ function NewBooking() {
         add({ name: name.trim(), party, time, table, status: "confirmed", source: "Phone" });
         toast.show({ title: "Booking added", detail: `${name.trim()} · ${party} people · ${time12(time)}`, tone: "success" });
         setName("");
-        close("booking");
+        (onDone ?? (() => close("booking")))();
       }}
     >
       <label className="block">
@@ -126,7 +126,7 @@ function NewBooking() {
         </select>
       </label>
       <div className="mt-auto flex justify-end gap-2">
-        <GlassButton variant="ghost" size="md" onClick={() => close("booking")}>
+        <GlassButton variant="ghost" size="md" onClick={() => (onDone ?? (() => close("booking")))()}>
           Cancel
         </GlassButton>
         <GlassButton type="submit" variant="primary" size="md" disabled={!name.trim()}>

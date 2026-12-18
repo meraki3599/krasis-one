@@ -5,7 +5,7 @@ import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttri
 import { cn } from "@/lib/cn";
 
 const fieldBase =
-  "glass w-full text-15 text-ink placeholder:text-ink-3 outline-none transition-[box-shadow] duration-200 focus-within:shadow-[0_0_0_2px_rgb(255_181_71/0.55),0_0_24px_-6px_var(--k1-accent-glow)]";
+  "glass w-full text-13 text-ink placeholder:text-ink-3 outline-none transition-[box-shadow] duration-200 focus-within:shadow-[inset_0_0_0_1px_rgb(242_104_60/0.6)]";
 
 export function TextField({
   label,
@@ -20,10 +20,10 @@ export function TextField({
   const fid = id ?? auto;
   return (
     <div className={cn("w-full", className)}>
-      <label htmlFor={fid} className="mb-2 block text-13 font-medium text-ink-2">
+      <label htmlFor={fid} className="k1-label mb-1.5 block">
         {label}
       </label>
-      <div className={cn(fieldBase, "flex h-12 items-center gap-2.5 px-4")} data-variant="thin" style={{ "--g-radius": "var(--k1-r-input)" } as never}>
+      <div className={cn(fieldBase, "flex h-9 items-center gap-2 px-3")} data-variant="thin" style={{ "--g-radius": "var(--k1-r-input)" } as never}>
         {leading}
         <input
           id={fid}
@@ -52,10 +52,10 @@ export function TextArea({
   const fid = id ?? auto;
   return (
     <div className={cn("w-full", className)}>
-      <label htmlFor={fid} className="mb-2 block text-13 font-medium text-ink-2">
+      <label htmlFor={fid} className="k1-label mb-1.5 block">
         {label}
       </label>
-      <div className={cn(fieldBase, "px-4 py-3")} data-variant="thin" style={{ "--g-radius": "var(--k1-r-input)" } as never}>
+      <div className={cn(fieldBase, "px-3 py-2")} data-variant="thin" style={{ "--g-radius": "var(--k1-r-input)" } as never}>
         <textarea id={fid} rows={3} className="w-full resize-none bg-transparent leading-relaxed outline-none placeholder:text-ink-3" {...rest} />
       </div>
     </div>

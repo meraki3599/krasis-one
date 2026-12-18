@@ -39,7 +39,7 @@ export function Slider({
         aria-label={label}
       >
         <RSlider.Track className="relative h-1.5 grow overflow-hidden rounded-full bg-white/[0.1] shadow-[inset_0_1px_2px_rgb(0_0_0/0.45)]">
-          <RSlider.Range className="absolute h-full rounded-full bg-[linear-gradient(90deg,#9c5d14,#ffb547)] shadow-[0_0_12px_var(--k1-accent-glow)]" />
+          <RSlider.Range className="absolute h-full rounded-full bg-accent" />
         </RSlider.Track>
         <RSlider.Thumb
           className={cn(

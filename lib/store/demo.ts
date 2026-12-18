@@ -37,6 +37,7 @@ type DemoState = {
   setTakeOver: (convId: string, owner: boolean) => void;
   sendOwnerMessage: (convId: string, text: string) => void;
   markRead: (convId: string) => void;
+  receiveMessage: (convId: string, text: string) => void;
 
   setBookingStatus: (id: string, status: Booking["status"]) => void;
   moveBooking: (id: string, time: string, table?: string) => void;
@@ -95,6 +96,12 @@ export const useDemo = create<DemoState>()(
         set((s) => ({
           conversations: s.conversations.map((c) =>
             c.id === convId ? { ...c, lastAt: nowLabel(), messages: [...c.messages, { id: `o-${Date.now()}`, from: "owner", text, time: nowLabel() }] } : c,
+          ),
+        })),
+      receiveMessage: (convId, text) =>
+        set((s) => ({
+          conversations: s.conversations.map((c) =>
+            c.id === convId ? { ...c, lastAt: nowLabel(), messages: [...c.messages, { id: `c-${Date.now()}`, from: "customer", text, time: nowLabel() }] } : c,
           ),
         })),
       markRead: (convId) => set((s) => ({ conversations: s.conversations.map((c) => (c.id === convId ? { ...c, unread: 0 } : c)) })),

@@ -28,8 +28,8 @@ export function Switch({
     <div className={cn("flex items-center justify-between gap-4", className)}>
       {!hideLabel && (
         <label htmlFor={id} className="min-w-0 cursor-pointer select-none">
-          <span className="block text-15 text-ink">{label}</span>
-          {description && <span className="block text-13 text-ink-2">{description}</span>}
+          <span className="block text-13 text-ink">{label}</span>
+          {description && <span className="block text-12 text-ink-3">{description}</span>}
         </label>
       )}
       <RSwitch.Root
@@ -44,7 +44,7 @@ export function Switch({
         className={cn(
           "group relative h-[31px] w-[51px] shrink-0 rounded-full outline-none transition-[background-color,box-shadow] duration-300",
           "bg-white/[0.12] shadow-[inset_0_1px_2px_rgb(0_0_0/0.4),inset_0_0_0_1px_rgb(255_255_255/0.06)]",
-          "data-[state=checked]:bg-[linear-gradient(180deg,#ffc66b,#f29f2a)] data-[state=checked]:shadow-[inset_0_1px_0_rgb(255_240_210/0.6),0_0_18px_-4px_var(--k1-accent-glow)]",
+          "data-[state=checked]:bg-accent",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40",
         )}
       >

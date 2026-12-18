@@ -9,10 +9,10 @@ import { spring } from "@/lib/motion";
 export type SwipeAction = { label: string; icon: ReactNode; tone: "success" | "danger" | "neutral" | "accent"; onTrigger: () => void };
 
 const toneBg = {
-  success: "bg-[linear-gradient(90deg,#2f7a57,#5fbf8f)]",
-  danger: "bg-[linear-gradient(270deg,#a43e37,#e5685f)]",
-  neutral: "bg-[linear-gradient(270deg,#3a3f4d,#5b6170)]",
-  accent: "bg-[linear-gradient(90deg,#9c5d14,#f29f2a)]",
+  success: "bg-[#4f7a58]",
+  danger: "bg-[#9a4a3c]",
+  neutral: "bg-[#3d3f46]",
+  accent: "bg-accent-600",
 };
 
 /**
@@ -85,7 +85,7 @@ export function SwipeRow({ children, leading, trailing, className }: { children:
         onDrag={onDrag}
         onDragEnd={onDragEnd}
         style={{ x, touchAction: "pan-y" }}
-        className="relative bg-[#0d0f17]"
+        className="relative bg-[rgb(24_24_27)]"
       >
         {children}
       </motion.div>

@@ -13,6 +13,7 @@ import { SideWindows } from "@/components/os/SideWindows";
 import { Window, type WorkArea } from "@/components/os/Window";
 import { useDemo } from "@/lib/store/demo";
 import { usePrefs } from "@/lib/store/prefs";
+import { useUI } from "@/lib/store/ui";
 import { useWindows } from "@/lib/store/windows";
 import { sectionById } from "@/lib/nav";
 import { business } from "@/lib/mock/emberOak";
@@ -54,6 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const section = pathname.split("/")[2] ?? "home";
   const meta = sectionById(section);
+  const immersive = useUI((s) => s.immersive);
   const inChat = section === "chat";
   const mobileTabs = ["home", "chat", "inbox", "bookings"];
 
@@ -88,9 +90,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <SideWindows area={area} />
       </div>
 
-      <TalkBar hidden={inChat} className="bottom-4 max-lg:bottom-[calc(88px+env(safe-area-inset-bottom))]" />
+      <TalkBar hidden={inChat || immersive} className="bottom-4 max-lg:bottom-[calc(88px+env(safe-area-inset-bottom))]" />
 
-      {!inChat && (
+      {!inChat && !immersive && (
         <div className="lg:hidden">
           <TabBar
             value={mobileTabs.includes(section) ? section : "more"}

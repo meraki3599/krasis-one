@@ -46,7 +46,7 @@ export function Avatar({
             "absolute -right-0.5 -bottom-0.5 size-3 rounded-full ring-2 ring-canvas",
             status === "online" && "bg-success",
             status === "away" && "bg-warning",
-            status === "bot" && "bg-[radial-gradient(circle_at_35%_30%,#fff3dc,#ffb547_55%,#9c5d14)]",
+            status === "bot" && "bg-accent",
           )}
           aria-hidden="true"
         />

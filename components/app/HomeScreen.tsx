@@ -112,9 +112,11 @@ function Earnings() {
 function TodayRow() {
   const mounted = useMounted();
   const needs = useDemo((s) => s.approvals.length + s.conversations.filter((c) => c.status === "you").length);
+  const bookings = useDemo((s) => s.bookings);
+  const live = bookings.filter((b) => b.status !== "no-show");
   const stats = [
-    { label: "Bookings today", value: num(today.bookings), href: "/app/bookings" },
-    { label: "Covers", value: num(today.covers), href: "/app/bookings" },
+    { label: "Bookings today", value: mounted ? num(bookings.length) : num(today.bookings), href: "/app/bookings" },
+    { label: "Covers", value: mounted ? num(live.reduce((t, b) => t + b.party, 0)) : num(today.covers), href: "/app/bookings" },
     { label: "Orders", value: num(today.orders), href: "/app/orders" },
     { label: "Need you", value: mounted ? num(needs) : "—", href: "/app/approvals", hot: true },
   ];

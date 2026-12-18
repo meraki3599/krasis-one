@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { sections, sectionById } from "@/lib/nav";
 import { SectionPlaceholder } from "@/components/app/SectionPlaceholder";
 
-const dedicated = new Set(["home", "chat"]);
+const dedicated = new Set(["home", "chat", "approvals", "inbox", "bookings"]);
 
 export function generateStaticParams() {
   return sections.filter((s) => !dedicated.has(s.id)).map((s) => ({ section: s.id }));

@@ -5,10 +5,10 @@ import { useId, useRef, type ReactNode } from "react";
 import type { Tone } from "./Chip";
 
 const strokes: Record<Tone, [string, string]> = {
-  accent: ["#ffd994", "#f29f2a"],
-  success: ["#b5ecd0", "#5fbf8f"],
+  accent: ["#f8b49b", "#f2683c"],
+  success: ["#cfe3d2", "#a3c9a9"],
   warning: ["#f8dc9e", "#e3a93f"],
-  danger: ["#f8b6b0", "#e5685f"],
+  danger: ["#f3c3b9", "#e38a79"],
   info: ["#c3e1f9", "#6aaee6"],
   neutral: ["#ffffff", "#9aa0ad"],
 };
