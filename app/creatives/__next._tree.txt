@@ -1,0 +1,6 @@
+:HL["/krasis-one/_next/static/chunks/2lpti6nopueg2.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"section","t":"d","k":"creatives","s":["approvals","bookings","chat","home","inbox","more"]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"app","h":262240,"c":"$Q2"}]]
+0:{"b":"6cb5v6I9Az-oEBuddf9it","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
