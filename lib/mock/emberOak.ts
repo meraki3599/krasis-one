@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 /**
  * Ember & Oak Café — hand-tuned demo data used by the first product screens.
  * Phase 2 replaces this with deterministic seed generators behind the service layer;
@@ -14,15 +15,15 @@ export const business = {
   owner: "Arrth",
   site: "emberandoak.krasisone.site",
   hours: { open: "8:00 am", close: "11:00 pm" },
-  photo: "/photos/ember-oak/interior-dark.webp",
+  photo: `${BASE}/photos/ember-oak/interior-dark.webp`,
 };
 
 export const tenants = [
-  { id: "ember-oak", name: "Ember & Oak Café", area: "Baner", photo: "/photos/ember-oak/interior-dark.webp" },
-  { id: "nocturne", name: "Nocturne Lounge", area: "Koregaon Park", photo: "/photos/ember-oak/dinner.webp" },
-  { id: "gilded-shears", name: "Gilded Shears Salon", area: "Aundh", photo: "/photos/ember-oak/interior-bright.webp" },
-  { id: "maison-terra", name: "Maison Terra", area: "Kalyani Nagar", photo: "/photos/ember-oak/terrace.webp" },
-  { id: "pulse", name: "Pulse Studio", area: "Viman Nagar", photo: "/photos/ember-oak/hall.webp" },
+  { id: "ember-oak", name: "Ember & Oak Café", area: "Baner", photo: `${BASE}/photos/ember-oak/interior-dark.webp` },
+  { id: "nocturne", name: "Nocturne Lounge", area: "Koregaon Park", photo: `${BASE}/photos/ember-oak/dinner.webp` },
+  { id: "gilded-shears", name: "Gilded Shears Salon", area: "Aundh", photo: `${BASE}/photos/ember-oak/interior-bright.webp` },
+  { id: "maison-terra", name: "Maison Terra", area: "Kalyani Nagar", photo: `${BASE}/photos/ember-oak/terrace.webp` },
+  { id: "pulse", name: "Pulse Studio", area: "Viman Nagar", photo: `${BASE}/photos/ember-oak/hall.webp` },
 ];
 
 /** This week's attributed revenue, split by how sure we are. Measured + estimated = headline. */
@@ -76,7 +77,7 @@ export const approvals: Approval[] = [
     why: "Sundays before 11 am run 40% below your other mornings.",
     audience: 842,
     cost: 270,
-    photo: "/photos/ember-oak/brunch.webp",
+    photo: `${BASE}/photos/ember-oak/brunch.webp`,
     expiresInMin: 372,
     preview: "Hi {name}! This Sunday, brunch at Ember & Oak is 15% off for you — 10 am to 1 pm. Show this message at the counter. ☕",
   },
@@ -87,7 +88,7 @@ export const approvals: Approval[] = [
     detail: "3 km around Baner · 5 days · ₹400/day",
     why: "Last weekend's ad brought 64 chats at ₹19 each.",
     cost: 2000,
-    photo: "/photos/ember-oak/latte-plants.webp",
+    photo: `${BASE}/photos/ember-oak/latte-plants.webp`,
     expiresInMin: 1180,
   },
   {

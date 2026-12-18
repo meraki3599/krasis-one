@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 /** Public-domain paintings (The Met Open Access, CC0). Generated — see public/wallpapers/CREDITS.md. */
 export type Wallpaper = { id: string; title: string; artist: string; year: string; tone: "warm" | "cool" | "green" | "dark"; width: number; height: number; luminance: number; lqip: string; source: string };
 
@@ -18,4 +19,4 @@ export const wallpapers: Wallpaper[] = [
 
 export const defaultWallpaper = "parthenon";
 export const wallpaperById = (id: string) => wallpapers.find((w) => w.id === id) ?? wallpapers[0]!;
-export const wallpaperSrc = (id: string, w: 828 | 1440 | 2560) => `/wallpapers/${id}-${w}.webp`;
+export const wallpaperSrc = (id: string, w: 828 | 1440 | 2560) => `${BASE}/wallpapers/${id}-${w}.webp`;

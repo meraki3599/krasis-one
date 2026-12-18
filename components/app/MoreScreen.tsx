@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Page, ScreenHeader } from "@/components/app/ui";
 import { WorkspaceSwitcher, useCounts } from "@/components/os/Sidebar";
-import { groupLabel, sections } from "@/lib/nav";
+import { groupLabel, groups, sections } from "@/lib/nav";
 import { num } from "@/lib/format/money";
 
 /** Phone: every section as a grouped glass list. */
@@ -16,7 +16,7 @@ export function MoreScreen() {
       <div className="k1-surface mb-4 p-1.5">
         <WorkspaceSwitcher />
       </div>
-      {(["business", "growth", "settings"] as const).map((g) => (
+      {groups.map((g) => (
         <section key={g} className="mb-4">
           <p className="k1-label mb-1.5 px-1">{groupLabel[g]}</p>
           <div className="k1-surface divide-y divide-white/[0.06] overflow-hidden">

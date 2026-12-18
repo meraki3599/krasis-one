@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -220,7 +221,7 @@ function Suggestion() {
   };
   return (
     <section className="relative isolate overflow-hidden rounded-card shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
-      <Image src="/photos/ember-oak/cheers.webp" alt="" fill sizes="420px" className="-z-10 object-cover" />
+      <Image src={`${BASE}/photos/ember-oak/cheers.webp`} alt="" fill sizes="420px" className="-z-10 object-cover" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(12_12_14/0.25),rgb(12_12_14/0.9))]" />
       <div className="flex min-h-[176px] flex-col justify-end p-4">
         <p className="k1-label !text-ink-2">Suggestion</p>

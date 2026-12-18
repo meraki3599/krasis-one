@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import { bestCustomers, bookingsToday, earnings, festivals, weekTotal, type Lang } from "@/lib/mock/emberOak";
 import { inr, num } from "@/lib/format/money";
 import { detectLang, say } from "./lang";
@@ -6,7 +7,7 @@ import type { Plan } from "./types";
 type Ctx = { hours: { open: string; close: string }; now: Date };
 type Intent = { id: string; patterns: RegExp[]; plan: (lang: Lang, text: string, ctx: Ctx) => Plan };
 
-const P = "/photos/ember-oak";
+const P = `${BASE}/photos/ember-oak`;
 
 function nextFestival(now: Date) {
   const upcoming = festivals.map((f) => ({ ...f, at: new Date(`${f.date}T00:00:00+05:30`) })).filter((f) => f.at.getTime() > now.getTime());

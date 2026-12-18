@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Check, ChevronsUpDown } from "lucide-react";
+import { Check, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { Popover } from "@/components/glass/Popover";
 import { useToast } from "@/components/glass/Toast";
 import { useDemo } from "@/lib/store/demo";
 import { business, tenants, today, usage } from "@/lib/mock/emberOak";
-import { groupLabel, sections, type Section } from "@/lib/nav";
+import { groupLabel, groups as groupOrder, sections, type Group, type Section } from "@/lib/nav";
 import { inr, num } from "@/lib/format/money";
 import { useMounted } from "@/lib/hooks/useMounted";
 import { cn } from "@/lib/cn";
@@ -107,7 +107,8 @@ function Usage() {
 
 export function Sidebar({ active }: { active: string }) {
   const counts = useCounts();
-  const groups = (["business", "growth", "settings"] as const).map((g) => ({ g, items: sections.filter((s) => s.group === g) }));
+  const groups = groupOrder.map((g) => ({ g, items: sections.filter((s) => s.group === g) }));
+  const [closed, setClosed] = useState<Partial<Record<Group, boolean>>>({});
   return (
     <nav aria-label="Sections" className="flex h-full w-[224px] shrink-0 flex-col border-r border-white/[0.07] bg-black/[0.14]">
       <div className="p-2">
@@ -116,12 +117,24 @@ export function Sidebar({ active }: { active: string }) {
       <div className="k1-scroll min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         {groups.map(({ g, items }) => (
           <div key={g} className="mt-2.5 first:mt-0.5">
-            <p className="k1-label px-2 pb-0.5">{groupLabel[g]}</p>
-            <div className="space-y-px">
-              {items.map((s) => (
-                <Row key={s.id} s={s} active={active === s.id} count={counts[s.id]} />
-              ))}
-            </div>
+            <button
+              type="button"
+              aria-expanded={!closed[g]}
+              onClick={() => setClosed((c) => ({ ...c, [g]: !c[g] }))}
+              className="k1-label group/g flex w-full items-center justify-between rounded-[6px] px-2 pb-0.5 text-left hover:text-ink-2"
+            >
+              {groupLabel[g]}
+              <ChevronDown className={cn("size-3 opacity-0 transition-transform group-hover/g:opacity-100", closed[g] && "-rotate-90 opacity-100")} />
+            </button>
+            {(!closed[g] || items.some((s) => s.id === active)) && (
+              <div className="space-y-px">
+                {items
+                  .filter((s) => !closed[g] || s.id === active)
+                  .map((s) => (
+                    <Row key={s.id} s={s} active={active === s.id} count={counts[s.id]} />
+                  ))}
+              </div>
+            )}
           </div>
         ))}
       </div>

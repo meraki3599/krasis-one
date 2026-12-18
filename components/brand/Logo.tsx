@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 
@@ -5,7 +6,7 @@ import { cn } from "@/lib/cn";
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <Image
-      src="/brand/krasis-one-wordmark-dark.svg"
+      src={`${BASE}/brand/krasis-one-wordmark-dark.svg`}
       alt="Krasis One"
       width={3907}
       height={940}
@@ -21,7 +22,7 @@ export function Logo({ className, priority }: { className?: string; priority?: b
 export function LogoIcon({ className, size = 24 }: { className?: string; size?: number }) {
   return (
     <Image
-      src="/brand/krasis-one-icon-dark.svg"
+      src={`${BASE}/brand/krasis-one-icon-dark.svg`}
       alt="Krasis One"
       width={size}
       height={size}

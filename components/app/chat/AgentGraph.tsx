@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base";
 import { motion } from "motion/react";
 import { BookOpen, Calculator, Image as ImageIcon, MapPin, PenLine, Search, Send, Sparkles, Users, type LucideIcon } from "lucide-react";
 import type { Step } from "@/lib/agent-sim/types";
@@ -58,7 +59,7 @@ export function AgentGraph({ steps, running, className, compact }: { steps: Step
       <div className="relative" style={{ height: H }}>
         <span className="absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center overflow-hidden rounded-[8px]" style={{ left: `${(root.x / W) * 100}%`, top: root.y }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/krasis-one-icon-dark.svg" alt="" className="size-7" />
+          <img src={`${BASE}/brand/krasis-one-icon-dark.svg`} alt="" className="size-7" />
         </span>
         {steps.map((s, i) => {
           const Icon = iconFor(s.label);

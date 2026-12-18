@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/noto-sans-devanagari";
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
     "An AI growth team for small businesses. Builds your website, answers customers 24/7, runs offers and tells you every week what it earned you.",
   applicationName: "Krasis One",
   appleWebApp: { capable: true, title: "Krasis One", statusBarStyle: "black-translucent" },
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.png", sizes: "64x64" }], apple: "/apple-icon.png" },
-  openGraph: { images: ["/og.png"], siteName: "Krasis One" },
+  icons: { icon: [{ url: `${BASE}/icon.svg`, type: "image/svg+xml" }, { url: `${BASE}/favicon.png`, sizes: "64x64" }], apple: `${BASE}/apple-icon.png` },
+  openGraph: { images: [`${BASE}/og.png`], siteName: "Krasis One" },
 };
 
 export const viewport: Viewport = {
