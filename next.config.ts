@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+// Fully client-side prototype: no server data, so Cache Components is off
+// (see docs/DECISIONS.md). Every route prerenders to static HTML.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     rules: {
       "*.css": {

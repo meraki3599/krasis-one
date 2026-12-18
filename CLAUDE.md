@@ -1,0 +1,46 @@
+# Krasis One — prototype
+
+Frontend-only, high-fidelity prototype of Krasis One ("Your whole growth team, in one chat."). Source of truth: `docs/BRIEF.md`. Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
+
+This folder is self-contained. The repository root is the live krasis.in studio site (static HTML) — never touch files outside `krasis-one/` for this project.
+
+**Status:** Phase 1 in progress, Gallery OS design system (brief v2). Built: wallpapers, tokens, smoked glass, desktop window manager (menu bar, main window + sidebar with counts/usage, side windows, toolbar dock, Talk-to-Krasis-One bar, ⌘K), Home, Chat with agent simulator + agent graph, mobile shell. Next: Approvals, Inbox, Bookings screens.
+
+## Stack
+Next.js (App Router) · React · TypeScript strict · Tailwind v4 over CSS-variable tokens · Radix primitives (restyled) · Motion · GSAP + ScrollTrigger + Lenis (marketing + demo sites only) · Zustand + persist (mock DB) · TanStack Query · zod · visx · lucide-react · date-fns + @date-fns/tz (Asia/Kolkata) · next-intl (EN/HI/MR, no locale routing) · Vitest · Playwright.
+
+## Commands (run inside `krasis-one/`)
+- `pnpm i` · `pnpm dev` · `pnpm build` (must pass with zero env vars)
+- `pnpm typecheck` · `pnpm lint` · `pnpm test` (Vitest) · `pnpm e2e --trace off` (Playwright)
+
+## Folder conventions
+- `app/` routes · `components/{glass,app,marketing,simulator,sites,brand}/`
+- `lib/types` zod schemas (future API contract) · `lib/services` interfaces + `mock/` impls · `lib/store` zustand + demo clock · `lib/mock/seed` deterministic generators · `lib/agent-sim` · `lib/i18n` · `lib/format`
+- `styles/tokens.css`, `styles/glass.css` · `docs/` (screenshots in `docs/screenshots/phase-N/`)
+- UI never imports the store or mock data directly: hooks → TanStack Query → service interface.
+
+## Design rules (brief §3 — "Gallery OS")
+- Public-domain paintings (The Met, CC0) are the wallpaper; smoked glass windows float over them. Ken Burns 1.00→1.04 / 60s, vignette + 10–34% darkening.
+- Smoked glass: `rgb(14 14 16 / .5–.74)`, blur 24–36px, saturate 160%, 1px hairline (0.09) with brighter top edge (0.18), shadow `0 30px 80px rgb(0 0 0/.45)`. Variants: window, panel, popover, pill, toolbar, accent, danger.
+- **No glows, ever** (no neon, bloom, outer glows, orbs). Specular sheen ≤6% white following the pointer.
+- One accent, Krasis Terracotta `#F2683C` (`accent`), flat and sparing. Text on it uses `accent-ink`; terracotta as text uses `accent-text`.
+- Text 0.92 / 0.60 / 0.38. Dense: base 13px, labels 11px uppercase +0.06em (`.k1-label`), tabular numbers. Display moments use Instrument Serif italic (`.k1-serif`).
+- Radii: window 16, card 12, button/input 10, pill 999, phone 48.
+- Content inside windows uses quiet insets (`.k1-surface`), never nested blur.
+- Charts: terracotta 1.75px line, area fill ≤12%, recessive grid, glass tooltip.
+- Springs only (`lib/motion.ts`, press 420/30). Respect reduced motion + reduced transparency.
+- Tailwind palette is custom: never use default colours; `white`/`black` exist for alpha utilities.
+- Never put a CSS `filter` on an ancestor of a glass element (it kills the backdrop blur).
+- Logo: only the supplied files in `public/brand/` (wordmark + "K one" icon). Never redraw.
+
+## Never do (brief §14)
+- No backend, database, route handlers/server actions with data, or real third-party API calls.
+- No Apple logos, SF Symbols, bundled Apple fonts; no copied Apple/WhatsApp screens or branding.
+- No pure black backgrounds or pure white body text.
+- No screen that looks like a default component-library template.
+- No glass that drops text contrast below WCAG AA.
+- No linear easing on UI motion; never ignore reduced-motion / reduced-transparency.
+- No inconsistent numbers between screens (all figures derive from seeded orders/bookings).
+- No images of real people without consent, no copyrighted characters/brands.
+- Never mark a phase done with failing tests, console errors or layout breaks.
+- No model identifiers in commits, code or docs.
