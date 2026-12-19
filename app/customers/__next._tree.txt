@@ -1,6 +1,6 @@
-:HL["/krasis-one/_next/static/chunks/0nifx-c1npys5.css","style"]
+:HL["/krasis-one/_next/static/chunks/1vwpk7uijprjd.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"section","t":"d","k":"customers","s":["approvals","bookings","chat","home","inbox","more"]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"app","h":262240,"c":"$Q2"}]]
-0:{"b":"Og1FGzzSyT2G7y83n4jWq","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"ppaEixzoodw8w4yozvr9l","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
