@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { Minus, Plus, TerminalSquare, Workflow, X } from "lucide-react";
+import { Glass } from "@/components/glass/Glass";
+import { Sheet } from "@/components/glass/Sheet";
+import { spring } from "@/lib/motion";
 import { GlassButton } from "@/components/glass/GlassButton";
 import { useToast } from "@/components/glass/Toast";
 import { AgentGraph } from "@/components/app/chat/AgentGraph";
 import { time12 } from "@/components/app/ui";
 import { useDemo } from "@/lib/store/demo";
-import { useWindows } from "@/lib/store/windows";
+import { useUI } from "@/lib/store/ui";
 import { tables, type Activity } from "@/lib/mock/emberOak";
 import { useMounted } from "@/lib/hooks/useMounted";
-import { Window, type WorkArea } from "./Window";
-import { windowMeta } from "./Toolbar";
 import { cn } from "@/lib/cn";
 
 const kindColour: Record<Activity["kind"], string> = {
@@ -70,7 +72,8 @@ function LatestRun() {
 export function NewBooking({ onDone }: { onDone?: () => void } = {}) {
   const toast = useToast();
   const add = useDemo((s) => s.addBooking);
-  const close = useWindows((s) => s.close);
+  const setBookingOpen = useUI((s) => s.setBookingOpen);
+  const close = () => setBookingOpen(false);
   const [name, setName] = useState("");
   const [party, setParty] = useState(2);
   const [time, setTime] = useState("20:30");
@@ -86,7 +89,7 @@ export function NewBooking({ onDone }: { onDone?: () => void } = {}) {
         add({ name: name.trim(), party, time, table, status: "confirmed", source: "Phone" });
         toast.show({ title: "Booking added", detail: `${name.trim()} · ${party} people · ${time12(time)}`, tone: "success" });
         setName("");
-        (onDone ?? (() => close("booking")))();
+        (onDone ?? close)();
       }}
     >
       <label className="block">
@@ -126,7 +129,7 @@ export function NewBooking({ onDone }: { onDone?: () => void } = {}) {
         </select>
       </label>
       <div className="mt-auto flex justify-end gap-2">
-        <GlassButton variant="ghost" size="md" onClick={() => (onDone ?? (() => close("booking")))()}>
+        <GlassButton variant="ghost" size="md" onClick={() => (onDone ?? close)()}>
           Cancel
         </GlassButton>
         <GlassButton type="submit" variant="primary" size="md" disabled={!name.trim()}>
@@ -137,21 +140,62 @@ export function NewBooking({ onDone }: { onDone?: () => void } = {}) {
   );
 }
 
-/** Secondary floating windows that can be opened alongside the main window. */
-export function SideWindows({ area }: { area: WorkArea }) {
-  const mounted = useMounted();
-  if (!mounted || area.w < 600) return null;
+/** Right-hand panel inside the app: the activity log or the latest agent run. */
+export function RightPanel() {
+  const panel = useUI((s) => s.panel);
+  const setPanel = useUI((s) => s.setPanel);
   return (
-    <>
-      <Window id="activity" title={windowMeta.activity!.title} area={area} fallback={{ x: area.w - 560, y: area.h - 330, w: 540, h: 310 }}>
-        <ActivityLog />
-      </Window>
-      <Window id="agent" title={windowMeta.agent!.title} area={area} fallback={{ x: area.w - 600, y: 40, w: 560, h: 380 }}>
-        <LatestRun />
-      </Window>
-      <Window id="booking" title={windowMeta.booking!.title} area={area} fallback={{ x: area.w / 2 - 190, y: 60, w: 380, h: 360 }}>
+    <AnimatePresence>
+      {panel && (
+        <motion.aside
+          key="panel"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 24 }}
+          transition={spring.snappy}
+          className="absolute inset-y-0 right-0 z-30 w-[400px] max-w-full p-2"
+          aria-label={panel === "activity" ? "Activity log" : "Agent run"}
+        >
+          <Glass variant="popover" radius={14} className="flex h-full flex-col overflow-hidden">
+            <div className="flex h-11 shrink-0 items-center gap-1 border-b border-white/[0.06] px-2">
+              {(
+                [
+                  ["activity", "Activity log", <TerminalSquare key="a" className="size-3.5" />],
+                  ["agent", "Agent run", <Workflow key="b" className="size-3.5" />],
+                ] as const
+              ).map(([id, label, icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setPanel(id)}
+                  aria-pressed={panel === id}
+                  className={cn("inline-flex h-7 items-center gap-1.5 rounded-[8px] px-2.5 text-12", panel === id ? "bg-white/[0.1] text-ink" : "text-ink-2 hover:bg-white/[0.05]")}
+                >
+                  {icon}
+                  {label}
+                </button>
+              ))}
+              <button type="button" onClick={() => setPanel(null)} aria-label="Close panel" className="ml-auto grid size-7 place-items-center rounded-[8px] text-ink-3 hover:bg-white/[0.07] hover:text-ink">
+                <X className="size-4" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1">{panel === "activity" ? <ActivityLog /> : <LatestRun />}</div>
+          </Glass>
+        </motion.aside>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/** "New booking" as a sheet, opened from anywhere. */
+export function BookingSheet() {
+  const open = useUI((s) => s.bookingOpen);
+  const setOpen = useUI((s) => s.setBookingOpen);
+  return (
+    <Sheet open={open} onOpenChange={setOpen} title="New booking" detents={[0.7, 0.92]}>
+      <div className="-mx-4">
         <NewBooking />
-      </Window>
-    </>
+      </div>
+    </Sheet>
   );
 }

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { Popover } from "@/components/glass/Popover";
+import { Logo } from "@/components/brand/Logo";
+import { InstallButton } from "@/components/os/InstallButton";
 import { useToast } from "@/components/glass/Toast";
 import { useDemo } from "@/lib/store/demo";
 import { business, tenants, today, usage } from "@/lib/mock/emberOak";
@@ -110,8 +112,11 @@ export function Sidebar({ active }: { active: string }) {
   const groups = groupOrder.map((g) => ({ g, items: sections.filter((s) => s.group === g) }));
   const [closed, setClosed] = useState<Partial<Record<Group, boolean>>>({});
   return (
-    <nav aria-label="Sections" className="flex h-full w-[224px] shrink-0 flex-col border-r border-white/[0.07] bg-black/[0.14]">
-      <div className="p-2">
+    <nav aria-label="Sections" className="flex h-full w-[248px] shrink-0 flex-col">
+      <Link href="/app/home" className="flex h-16 shrink-0 items-center px-4 pt-1" aria-label="Krasis One home">
+        <Logo className="h-[34px]" priority />
+      </Link>
+      <div className="px-2 pb-2">
         <WorkspaceSwitcher />
       </div>
       <div className="k1-scroll min-h-0 flex-1 overflow-y-auto px-2 pb-2">
@@ -138,8 +143,9 @@ export function Sidebar({ active }: { active: string }) {
           </div>
         ))}
       </div>
-      <div className="p-2">
+      <div className="space-y-1.5 p-2">
         <Usage />
+        <InstallButton />
       </div>
     </nav>
   );

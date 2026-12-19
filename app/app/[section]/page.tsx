@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { sections, sectionById } from "@/lib/nav";
-import { SectionPlaceholder } from "@/components/app/SectionPlaceholder";
+import { SectionScreen } from "@/components/app/SectionScreen";
 
 const dedicated = new Set(["home", "chat", "approvals", "inbox", "bookings"]);
 
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: PageProps<"/app/[section]">):
 export default async function Page({ params }: PageProps<"/app/[section]">) {
   const { section } = await params;
   if (!sectionById(section)) notFound();
-  return <SectionPlaceholder id={section} />;
+  return <SectionScreen id={section} />;
 }

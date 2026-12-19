@@ -38,6 +38,7 @@ type DemoState = {
   sendOwnerMessage: (convId: string, text: string) => void;
   markRead: (convId: string) => void;
   receiveMessage: (convId: string, text: string) => void;
+  agentReply: (convId: string, text: string) => void;
 
   setBookingStatus: (id: string, status: Booking["status"]) => void;
   moveBooking: (id: string, time: string, table?: string) => void;
@@ -74,7 +75,7 @@ export const useDemo = create<DemoState>()(
         set((s) => ({
           approvals: s.approvals.filter((x) => x.id !== id),
           history: [{ id, title: a.title, decision: "approved", at: Date.now(), cost: a.cost }, ...s.history],
-          activity: [{ id: `act-${Date.now()}`, text: `You approved: ${a.title}`, minsAgo: 0, kind: a.kind === "ad" ? "ad" : a.kind === "review" ? "review" : "campaign" }, ...s.activity],
+          activity: [{ id: `act-${Date.now()}`, text: `You approved: ${a.title}`, minsAgo: 0, kind: a.kind === "ad" ? "ad" : a.kind === "review" ? "review" : a.kind === "purchase" ? "site" : "campaign" }, ...s.activity],
         }));
         return a;
       },
@@ -102,6 +103,12 @@ export const useDemo = create<DemoState>()(
         set((s) => ({
           conversations: s.conversations.map((c) =>
             c.id === convId ? { ...c, lastAt: nowLabel(), messages: [...c.messages, { id: `c-${Date.now()}`, from: "customer", text, time: nowLabel() }] } : c,
+          ),
+        })),
+      agentReply: (convId, text) =>
+        set((s) => ({
+          conversations: s.conversations.map((c) =>
+            c.id === convId ? { ...c, lastAt: nowLabel(), unread: 0, messages: [...c.messages, { id: `k-${Date.now()}`, from: "bot", text, time: nowLabel() }] } : c,
           ),
         })),
       markRead: (convId) => set((s) => ({ conversations: s.conversations.map((c) => (c.id === convId ? { ...c, unread: 0 } : c)) })),

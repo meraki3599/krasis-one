@@ -20,9 +20,8 @@ import { Segmented } from "@/components/glass/Segmented";
 import { Sheet } from "@/components/glass/Sheet";
 import { useToast } from "@/components/glass/Toast";
 import { Card, Page, ScreenHeader, time12 } from "@/components/app/ui";
-import { NewBooking } from "@/components/os/SideWindows";
 import { useDemo } from "@/lib/store/demo";
-import { useWindows } from "@/lib/store/windows";
+import { useUI } from "@/lib/store/ui";
 import { tables, type Booking } from "@/lib/mock/emberOak";
 import { useMounted } from "@/lib/hooks/useMounted";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
@@ -617,12 +616,11 @@ function Detail({ b, onClose }: { b: Booking; onClose: () => void }) {
 
 export function BookingsScreen() {
   const bookings = useDemo((s) => s.bookings);
-  const open = useWindows((s) => s.open);
+  const setBookingOpen = useUI((s) => s.setBookingOpen);
   const mounted = useMounted();
   const wide = useMediaQuery("(min-width: 1024px)", true);
   const [view, setView] = useState<"timeline" | "list" | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [newOpen, setNewOpen] = useState(false);
   const shownView = view ?? (wide ? "timeline" : "list");
   const sel = bookings.find((b) => b.id === selected) ?? null;
 
@@ -664,7 +662,7 @@ export function BookingsScreen() {
               size="sm"
               variant="primary"
               leading={<CalendarPlus />}
-              onClick={() => (wide ? open("booking") : setNewOpen(true))}
+              onClick={() => setBookingOpen(true)}
             >
               New booking
             </GlassButton>
@@ -754,16 +752,6 @@ export function BookingsScreen() {
             detents={[0.6, 0.92]}
           >
             {sel && <Detail b={sel} onClose={() => setSelected(null)} />}
-          </Sheet>
-          <Sheet
-            open={newOpen}
-            onOpenChange={setNewOpen}
-            title="New booking"
-            detents={[0.7, 0.92]}
-          >
-            <div className="-mx-4">
-              <NewBooking onDone={() => setNewOpen(false)} />
-            </div>
           </Sheet>
         </>
       )}

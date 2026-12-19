@@ -12,6 +12,8 @@ import { ChatCard } from "./ChatCards";
 import { AgentGraph } from "./AgentGraph";
 import { useDemo } from "@/lib/store/demo";
 import { ensureOpener, send } from "@/lib/agent-sim/runner";
+import { resetBrain } from "@/lib/ai/brain";
+import { BrainBadge } from "@/components/app/BrainSettings";
 import type { ChatMessage } from "@/lib/agent-sim/types";
 import { business } from "@/lib/mock/emberOak";
 import { useMounted } from "@/lib/hooks/useMounted";
@@ -259,6 +261,7 @@ export function ChatScreen() {
           <p className="truncate text-13 font-semibold text-ink">Krasis One</p>
           <p className="truncate text-11 text-ink-3">{busy ? "Working on it…" : `Your growth team · ${business.short} · replies in your language`}</p>
         </div>
+        <BrainBadge />
         <GlassButton
           variant="ghost"
           size="sm"
@@ -266,6 +269,7 @@ export function ChatScreen() {
           leading={<RotateCcw />}
           onClick={() => {
             useDemo.setState({ chat: [] });
+            resetBrain();
             ensureOpener();
           }}
         >

@@ -4,11 +4,10 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CornerDownLeft, Image as ImageIcon, MessageCircle, RotateCcw, Search, Sparkles, TerminalSquare, User, Workflow } from "lucide-react";
+import { CornerDownLeft, Image as ImageIcon, MessageCircle, RotateCcw, Search, Sparkles, TerminalSquare, User, Workflow, CalendarPlus } from "lucide-react";
 import { useDemo } from "@/lib/store/demo";
 import { usePrefs } from "@/lib/store/prefs";
 import { useUI } from "@/lib/store/ui";
-import { useWindows } from "@/lib/store/windows";
 import { send } from "@/lib/agent-sim/runner";
 import { sections } from "@/lib/nav";
 import { business } from "@/lib/mock/emberOak";
@@ -40,15 +39,16 @@ export function CommandPalette() {
   }, [setOpen]);
 
   const all = useMemo<Cmd[]>(() => {
-    const win = useWindows.getState();
+    const ui = useUI.getState();
     return [
       ...sections.map((s) => {
         const Icon = s.icon;
         return { id: `go-${s.id}`, group: "Screens", label: s.label, hint: s.blurb, icon: <Icon />, run: () => router.push(`/app/${s.id}`) };
       }),
       ...conversations.map((c) => ({ id: `c-${c.id}`, group: "Customers", label: c.name, hint: `${c.visits} visits · ${c.tags.join(", ") || "Customer"}`, icon: <User />, run: () => router.push(`/app/inbox?c=${c.id}`) })),
-      { id: "act-log", group: "Windows", label: "Open activity log", icon: <TerminalSquare />, run: () => win.open("activity") },
-      { id: "act-graph", group: "Windows", label: "Open agent graph", icon: <Workflow />, run: () => win.open("agent") },
+      { id: "new-booking", group: "Actions", label: "New booking", icon: <CalendarPlus />, run: () => ui.setBookingOpen(true) },
+      { id: "act-log", group: "Panels", label: "Open activity log", icon: <TerminalSquare />, run: () => ui.setPanel("activity") },
+      { id: "act-graph", group: "Panels", label: "Open agent run", icon: <Workflow />, run: () => ui.setPanel("agent") },
       ...wallpapers.map((w) => ({
         id: `wp-${w.id}`,
         group: "Wallpaper",

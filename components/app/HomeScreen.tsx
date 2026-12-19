@@ -3,7 +3,6 @@
 import { BASE } from "@/lib/base";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { CalendarPlus, ChevronRight, ImagePlus, Megaphone, Star, TerminalSquare } from "lucide-react";
@@ -17,7 +16,6 @@ import { Tooltip } from "@/components/glass/Tooltip";
 import { Card, CardHead, Page, Reveal, ScreenHeader, ago } from "@/components/app/ui";
 import { useDemo } from "@/lib/store/demo";
 import { useUI } from "@/lib/store/ui";
-import { useWindows } from "@/lib/store/windows";
 import { send } from "@/lib/agent-sim/runner";
 import { business, earnings, festivals, today, weekTotal, type Activity } from "@/lib/mock/emberOak";
 import { inr, inrCompact, num } from "@/lib/format/money";
@@ -245,12 +243,12 @@ function Suggestion() {
 function ActivityPanel() {
   const activity = useDemo((s) => s.activity);
   const mounted = useMounted();
-  const open = useWindows((s) => s.open);
+  const setPanel = useUI((s) => s.setPanel);
   return (
     <Card className="p-0">
       <div className="flex items-center justify-between px-4 pt-3 pb-1.5">
         <h2 className="k1-title text-13 text-ink">What your team did</h2>
-        <button type="button" onClick={() => open("activity")} className="flex items-center gap-1 text-12 text-ink-3 hover:text-ink max-lg:hidden">
+        <button type="button" onClick={() => setPanel("activity")} className="flex items-center gap-1 text-12 text-ink-3 hover:text-ink max-lg:hidden">
           <TerminalSquare className="size-3.5" /> Open log
         </button>
       </div>
@@ -269,15 +267,14 @@ function ActivityPanel() {
 
 function QuickActions() {
   const setTalk = useUI((s) => s.setTalk);
-  const open = useWindows((s) => s.open);
-  const router = useRouter();
+  const setBookingOpen = useUI((s) => s.setBookingOpen);
   const ask = (t: string) => {
     setTalk(true);
     void send(t);
   };
   const actions = [
     { label: "Run an offer", icon: <Megaphone />, run: () => ask("Run a weekend offer") },
-    { label: "New booking", icon: <CalendarPlus />, run: () => (window.matchMedia("(min-width:1024px)").matches ? open("booking") : router.push("/app/bookings")) },
+    { label: "New booking", icon: <CalendarPlus />, run: () => setBookingOpen(true) },
     { label: "Make a post", icon: <ImagePlus />, run: () => ask("Make a Christmas post") },
   ];
   return (

@@ -54,7 +54,7 @@ export const weekTotal = earnings.measured + earnings.estimated; // 1,42,800
 
 export const today = { bookings: 12, covers: 37, orders: 21, needsYou: 3 };
 
-export type ApprovalKind = "campaign" | "ad" | "review" | "winback";
+export type ApprovalKind = "campaign" | "ad" | "review" | "winback" | "purchase";
 export type Approval = {
   id: string;
   kind: ApprovalKind;

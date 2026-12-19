@@ -8,6 +8,7 @@ import {
   Clock3,
   Megaphone,
   MessageSquareText,
+  PackagePlus,
   Pencil,
   Star,
   Target,
@@ -50,6 +51,7 @@ const kindMeta: Record<
   ad: { label: "Ad", icon: Target, revenue: 4800 },
   review: { label: "Review reply", icon: Star, revenue: 0 },
   winback: { label: "Win-back", icon: Users, revenue: 3200 },
+  purchase: { label: "Purchase", icon: PackagePlus, revenue: 0 },
 };
 
 /** Minutes left, ticking every 30 s from first render. */
@@ -159,12 +161,14 @@ function ApprovalCard({
                   ? `${num(a.audience)} people`
                   : a.kind === "ad"
                     ? "≈ 18,000 nearby"
-                    : "1 reviewer"
+                    : a.kind === "purchase"
+                      ? "Supplier order"
+                      : "1 reviewer"
               }
             />
             <Fact
               label="Expected"
-              value={meta.revenue ? `≈ ${inr(meta.revenue)}` : "Trust"}
+              value={meta.revenue ? `≈ ${inr(meta.revenue)}` : a.kind === "purchase" ? "No stock-out" : "Trust"}
             />
           </div>
 
@@ -329,7 +333,9 @@ export function ApprovalsScreen() {
           ? "Reply posted on Google"
           : a.kind === "ad"
             ? "Ad goes live in a few minutes"
-            : `Sending to ${num(a.audience ?? 0)} people`,
+            : a.kind === "purchase"
+              ? "Order sent to the supplier"
+              : `Sending to ${num(a.audience ?? 0)} people`,
       tone: "success",
     });
   }

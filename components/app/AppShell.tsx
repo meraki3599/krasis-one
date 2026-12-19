@@ -1,56 +1,47 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarDays, Home, Inbox, MessageCircle, MoreHorizontal } from "lucide-react";
+import { useEffect, type ReactNode } from "react";
+import { CalendarDays, Home, Inbox, MessageCircle, MoreHorizontal, Search } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import { Glass } from "@/components/glass/Glass";
 import { TabBar } from "@/components/glass/TabBar";
-import { MenuBar } from "@/components/os/MenuBar";
+import { TopBar } from "@/components/os/MenuBar";
 import { Sidebar, useCounts } from "@/components/os/Sidebar";
-import { Toolbar } from "@/components/os/Toolbar";
 import { TalkBar } from "@/components/os/TalkBar";
 import { CommandPalette } from "@/components/os/CommandPalette";
-import { SideWindows } from "@/components/os/SideWindows";
-import { Window, type WorkArea } from "@/components/os/Window";
+import { BookingSheet, RightPanel } from "@/components/os/SideWindows";
 import { useDemo } from "@/lib/store/demo";
 import { usePrefs } from "@/lib/store/prefs";
 import { useUI } from "@/lib/store/ui";
-import { useWindows } from "@/lib/store/windows";
 import { sectionById } from "@/lib/nav";
 import { business } from "@/lib/mock/emberOak";
-
-function useWorkArea(ref: React.RefObject<HTMLDivElement | null>): WorkArea {
-  const [area, setArea] = useState<WorkArea>({ w: 0, h: 0 });
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => e && setArea({ w: e.contentRect.width, h: e.contentRect.height }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return area;
-}
+import { BASE } from "@/lib/base";
 
 /**
- * Gallery OS shell.
- * Desktop: painting wallpaper · 28px menu bar · floating main window (sidebar + content) and side windows ·
- * vertical quick-action toolbar · "Talk to Krasis One" pill · ⌘K.
- * Phone: a full-height smoked-glass screen over the painting, floating tab bar, Talk pill above it.
+ * The Krasis One app, full window — the way it runs once installed.
+ * Desktop: painting behind two smoked-glass panes (sidebar · workspace with its own top bar),
+ * a slide-in activity / agent panel, the "Talk to Krasis One" pill and ⌘K.
+ * Phone: one full-height glass screen, a top bar with the logo, a floating tab bar and the Talk pill.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const counts = useCounts();
-  const workRef = useRef<HTMLDivElement>(null);
-  const area = useWorkArea(workRef);
+  const setPalette = useUI((s) => s.setPalette);
 
   // Persisted stores hydrate after mount so server HTML and first paint match.
   useEffect(() => {
     void Promise.resolve(usePrefs.persist.rehydrate());
-    void Promise.resolve(useWindows.persist.rehydrate());
     void Promise.resolve(useDemo.persist.rehydrate()).then(() => {
       const s = useDemo.getState();
       for (const m of s.chat) if (m.running || m.streaming) s.patchChat(m.id, { running: false, streaming: false, steps: m.steps?.map((x) => ({ ...x, done: true })) });
     });
+    // Installable + works offline.
+    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+      navigator.serviceWorker.register(`${BASE}/sw.js`, { scope: `${BASE}/` }).catch(() => {});
+    }
   }, []);
 
   const section = pathname.split("/")[2] ?? "home";
@@ -58,39 +49,43 @@ export function AppShell({ children }: { children: ReactNode }) {
   const immersive = useUI((s) => s.immersive);
   const inChat = section === "chat";
   const mobileTabs = ["home", "chat", "inbox", "bookings"];
+  const mobileTop = !inChat && !immersive;
 
   return (
     <>
-      <div className="max-lg:hidden">
-        <MenuBar />
-        <Toolbar />
-      </div>
+      <div className="fixed inset-0 flex gap-2 lg:p-2">
+        <Glass variant="window" radius={16} specular={false} className="h-full shrink-0 overflow-hidden max-lg:hidden">
+          <Sidebar active={section} />
+        </Glass>
 
-      <div ref={workRef} data-workarea className="fixed inset-0 lg:top-12 lg:right-8 lg:bottom-[76px] lg:left-[84px] 2xl:right-16 2xl:left-[110px]">
-        <Window
-          id="main"
-          title={
-            <span>
-              {meta?.label ?? "Krasis One"} <span className="text-ink-3">— {business.short}</span>
-            </span>
-          }
-          area={area}
-          closable={false}
-          className="max-lg:!rounded-none"
-        >
-          <div className="flex h-full">
-            <div className="max-lg:hidden">
-              <Sidebar active={section} />
-            </div>
-            <main id="content" className="k1-scroll relative h-full min-w-0 flex-1 overflow-y-auto overscroll-contain">
-              {children}
-            </main>
+        <Glass variant="window" radius={16} specular={false} className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden max-lg:!rounded-none">
+          <div className="max-lg:hidden">
+            <TopBar title={meta?.label ?? "Krasis One"} sub={meta?.blurb} />
           </div>
-        </Window>
-        <SideWindows area={area} />
+          {mobileTop && (
+            <header className="flex shrink-0 items-center gap-2 border-b border-white/[0.06] px-4 pt-[max(10px,env(safe-area-inset-top))] pb-2.5 lg:hidden">
+              <Link href="/app/home" aria-label="Krasis One home" className="mr-auto">
+                <Logo className="h-[30px]" priority />
+              </Link>
+              <button type="button" onClick={() => setPalette(true)} aria-label="Search" className="grid size-9 place-items-center rounded-full text-ink-2 hover:bg-white/[0.07] hover:text-ink">
+                <Search className="size-[18px]" />
+              </button>
+              <Link href="/app/more" aria-label={business.name} className="size-8 overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={business.photo} alt="" className="size-full object-cover" />
+              </Link>
+            </header>
+          )}
+          <main id="content" className="k1-scroll relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {children}
+          </main>
+          <div className="max-lg:hidden">
+            <RightPanel />
+          </div>
+        </Glass>
       </div>
 
-      <TalkBar hidden={inChat || immersive} className="bottom-4 max-lg:bottom-[calc(88px+env(safe-area-inset-bottom))]" />
+      <TalkBar hidden={inChat || immersive} className="bottom-5 lg:right-2 lg:left-[264px] max-lg:bottom-[calc(88px+env(safe-area-inset-bottom))]" />
 
       {!inChat && !immersive && (
         <div className="lg:hidden">
@@ -107,6 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           />
         </div>
       )}
+      <BookingSheet />
       <CommandPalette />
     </>
   );

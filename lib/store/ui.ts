@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 
-/** Transient desktop UI state (not persisted). */
+/** Transient UI state (not persisted). */
 export const useUI = create<{
   talkOpen: boolean;
   paletteOpen: boolean;
@@ -13,6 +13,11 @@ export const useUI = create<{
   /** Mobile only: a full-height detail view (e.g. an Inbox thread) hides the tab bar and Talk pill. */
   immersive: boolean;
   setImmersive: (v: boolean) => void;
+  /** Right-hand panel inside the app (desktop). */
+  panel: "activity" | "agent" | null;
+  setPanel: (p: "activity" | "agent" | null) => void;
+  bookingOpen: boolean;
+  setBookingOpen: (v: boolean) => void;
 }>()((set) => ({
   talkOpen: false,
   paletteOpen: false,
@@ -21,4 +26,8 @@ export const useUI = create<{
   setPalette: (open) => set({ paletteOpen: open }),
   immersive: false,
   setImmersive: (v) => set({ immersive: v }),
+  panel: null,
+  setPanel: (p) => set({ panel: p }),
+  bookingOpen: false,
+  setBookingOpen: (v) => set({ bookingOpen: v }),
 }));

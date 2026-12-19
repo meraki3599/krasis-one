@@ -22,3 +22,10 @@
 | 2026-12-18 | Glass inside animated wrappers must not use CSS `filter` on the wrapper | A `filter` on an ancestor makes it a backdrop root; the glass inside stops blurring the page. |
 | 2026-12-18 | Tailwind default palette removed, but `white`/`black` re-added | `--color-*: initial` also removed white, so `border-white/x` silently fell back to currentColor (bright lines). |
 | 2026-12-18 | Unbuilt sections route to an honest placeholder ("arrives in phase N") with a one-tap agent prompt | Every sidebar row navigates; nothing is a dead control. |
+
+## Live chat brain (Dec 2026)
+- **Real AI in the chat, no backend.** GitHub Pages can't hold a secret, so the chat calls the Claude Messages API directly from the browser with the owner's own key (Settings → AI brain, or the "Live AI / Demo brain" pill in the chat header). The key lives in localStorage (`k1-ai`) only.
+- **Tools, not free text.** `lib/ai/brain.ts` gives Claude one tool per app action (overview, bookings, add/move booking, revenue, customers, inbox, reply in chat, draft offer, draft ad, review replies, money, operations, draft reorder, set hours, follow-up chips). Tool inputs are validated with zod before they run. Reads attach the same cards the scripted engine uses; anything that spends money or messages many customers comes back as an approval card — nothing is sent without a tap.
+- **Model chosen at runtime** from `models.list()` (newest Opus), with low effort for chat latency and the server-side refusal fallback on. Streaming text goes straight into the bubble; each tool call shows as a step.
+- **Graceful fallback.** A rejected key is flagged and the scripted engine answers that message with a note; rate-limit and network errors fall back the same way.
+- **Purchases are their own approval kind** (`purchase`): approving a stock reorder no longer adds campaign revenue.

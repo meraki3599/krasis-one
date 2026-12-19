@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, ImageIcon, Search } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
+import { Check, ImageIcon, Search, TerminalSquare, Workflow } from "lucide-react";
 import { Popover } from "@/components/glass/Popover";
 import { usePrefs } from "@/lib/store/prefs";
 import { useUI } from "@/lib/store/ui";
@@ -72,22 +71,38 @@ export function WallpaperPicker({ grid = 3, onPick }: { grid?: number; onPick?: 
   );
 }
 
-/** Slim 28px glass menu bar across the top of the desktop. */
-export function MenuBar() {
+/** The app's own top bar (desktop): where you are, search, activity, wallpaper, status. */
+export function TopBar({ title, sub }: { title: string; sub?: string }) {
   const setPalette = useUI((s) => s.setPalette);
+  const panel = useUI((s) => s.panel);
+  const setPanel = useUI((s) => s.setPanel);
   const [wpOpen, setWpOpen] = useState(false);
-  const item = "flex h-[22px] items-center gap-1.5 rounded-[6px] px-2 text-12 text-ink-2 outline-none hover:bg-white/[0.08] hover:text-ink focus-visible:bg-white/[0.08]";
+  const item = "flex h-8 items-center gap-1.5 rounded-[9px] px-2.5 text-12 text-ink-2 outline-none hover:bg-white/[0.07] hover:text-ink focus-visible:bg-white/[0.08]";
   return (
-    <div className="glass fixed inset-x-0 top-0 z-[900] flex h-7 items-center gap-1 px-3" data-variant="toolbar" style={{ ["--g-radius" as string]: "0px", ["--g-shadow" as string]: "0 1px 0 rgb(0 0 0 / 0.2)" }} role="menubar" aria-label="Menu bar">
-      <Logo className="mr-2 h-[13px]" priority />
-      <span className="text-12 font-semibold text-ink">{business.name}</span>
-      <span className="ml-1 text-12 text-ink-3">{business.area}</span>
+    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-white/[0.06] pr-2 pl-5">
+      <div className="min-w-0">
+        <p className="truncate text-13 font-semibold text-ink">{title}</p>
+      </div>
+      {sub && <p className="truncate text-12 text-ink-3 max-xl:hidden">· {sub}</p>}
 
-      <div className="ml-auto flex items-center gap-0.5">
-        <span className={cn(item, "hover:bg-transparent")} title="WhatsApp, Instagram and Google are connected (simulated)">
+      <button type="button" onClick={() => setPalette(true)} className="mx-auto flex h-8 w-[min(380px,34vw)] items-center gap-2 rounded-[10px] bg-white/[0.05] px-3 text-12 text-ink-3 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] hover:bg-white/[0.08] hover:text-ink-2" aria-label="Search and commands (⌘K)">
+        <Search className="size-3.5" strokeWidth={1.7} />
+        <span className="flex-1 text-left">Search or ask Krasis One…</span>
+        <kbd className="font-sans text-11 text-ink-3">⌘K</kbd>
+      </button>
+
+      <div className="flex items-center gap-0.5">
+        <span className={cn(item, "cursor-default hover:bg-transparent hover:text-ink-2 max-xl:hidden")} title="WhatsApp, Instagram and Google are connected (simulated)">
           <span className="k1-live-dot" aria-hidden="true" />
           Connected
         </span>
+        <button type="button" className={cn(item, panel === "activity" && "bg-white/[0.08] text-ink")} aria-pressed={panel === "activity"} onClick={() => setPanel(panel === "activity" ? null : "activity")}>
+          <TerminalSquare className="size-3.5" strokeWidth={1.7} />
+          <span className="max-xl:hidden">Activity</span>
+        </button>
+        <button type="button" className={cn(item, panel === "agent" && "bg-white/[0.08] text-ink")} aria-pressed={panel === "agent"} onClick={() => setPanel(panel === "agent" ? null : "agent")} aria-label="Agent run">
+          <Workflow className="size-3.5" strokeWidth={1.7} />
+        </button>
         <Popover
           open={wpOpen}
           onOpenChange={setWpOpen}
@@ -95,21 +110,17 @@ export function MenuBar() {
           className="w-[360px]"
           trigger={
             <button type="button" className={item} aria-label="Change wallpaper">
-              <ImageIcon className="size-3.5" strokeWidth={1.6} />
+              <ImageIcon className="size-3.5" strokeWidth={1.7} />
             </button>
           }
         >
           <p className="k1-label mb-2">Wallpaper</p>
           <WallpaperPicker />
         </Popover>
-        <button type="button" className={item} onClick={() => setPalette(true)} aria-label="Search and commands (⌘K)">
-          <Search className="size-3.5" strokeWidth={1.6} />
-          <kbd className="font-sans text-11 text-ink-3">⌘K</kbd>
-        </button>
-        <span className="px-2 text-12 text-ink-2">
+        <span className="px-2 text-12 text-ink-3 max-xl:hidden">
           <Clock />
         </span>
       </div>
-    </div>
+    </header>
   );
 }

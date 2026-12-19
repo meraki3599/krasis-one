@@ -4,6 +4,9 @@ import { useDemo } from "@/lib/store/demo";
 import { business } from "@/lib/mock/emberOak";
 import { inr, num } from "@/lib/format/money";
 import { plan, proactiveOpener } from "./engine";
+import { detectLang } from "./lang";
+import { hasLiveBrain } from "@/lib/ai/key";
+import { BrainError, think } from "@/lib/ai/brain";
 import type { Card, ChatMessage } from "./types";
 
 /**
@@ -34,8 +37,49 @@ export async function send(text: string, opts: { voiceSeconds?: number } = {}) {
   // Chips on older messages are spent once the owner replies.
   for (const m of store.chat) if (m.chips?.length) store.patchChat(m.id, { chips: undefined });
 
-  store.pushChat({ id: `o-${uid()}`, role: "owner", text: t, createdAt: Date.now(), voice: opts.voiceSeconds ? { seconds: opts.voiceSeconds } : undefined });
+  const ownerId = `o-${uid()}`;
+  store.pushChat({ id: ownerId, role: "owner", text: t, createdAt: Date.now(), voice: opts.voiceSeconds ? { seconds: opts.voiceSeconds } : undefined });
 
+  let note: string | undefined;
+  if (hasLiveBrain()) {
+    try {
+      await live(t, ownerId);
+      busy = false;
+      return;
+    } catch (e) {
+      if (!(e instanceof BrainError)) console.warn("Live brain failed", e);
+      note = e instanceof BrainError ? e.message : "The live brain hit a snag — answering with the built-in one.";
+    }
+  }
+  await scripted(t, note); // releases `busy` when done
+}
+
+/** Live run: Claude streams the reply and calls tools; each tool call shows as a step. */
+async function live(t: string, ownerId: string) {
+  const id = `a-${uid()}`;
+  const steps: { label: string; done: boolean }[] = [];
+  useDemo.getState().pushChat({ id, role: "agent", text: "", running: true, steps: [], createdAt: Date.now() });
+  try {
+    const out = await think(t, ownerId, {
+      onText: (full) => useDemo.getState().patchChat(id, { text: full, streaming: true }),
+      onStep: (label) => {
+        const i = steps.push({ label, done: false }) - 1;
+        useDemo.getState().patchChat(id, { steps: steps.map((s) => ({ ...s })) });
+        return () => {
+          steps[i] = { label, done: true };
+          useDemo.getState().patchChat(id, { steps: steps.map((s) => ({ ...s })) });
+        };
+      },
+    });
+    useDemo.getState().patchChat(id, { text: out.text, lang: detectLang(out.text), streaming: false, running: false, steps: steps.length ? steps : undefined, cards: out.cards.length ? out.cards : undefined, chips: out.chips });
+  } catch (e) {
+    // Remove the half-written bubble; the scripted brain answers instead.
+    useDemo.setState((s) => ({ chat: s.chat.filter((m) => m.id !== id) }));
+    throw e;
+  }
+}
+
+async function scripted(t: string, note?: string) {
   const p = plan(t, { hours: useDemo.getState().hours, now: new Date() });
   const id = `a-${uid()}`;
   const reduced = document.documentElement.dataset.motion === "reduced";
@@ -66,7 +110,8 @@ export async function send(text: string, opts: { voiceSeconds?: number } = {}) {
         useDemo.getState().patchChat(id, { text: graphemes.slice(0, i + 3).join("") });
         await wait(16);
       }
-    useDemo.getState().patchChat(id, { text: p.reply, streaming: false, running: false, cards: p.cards, chips: p.chips });
+    const cards = note ? [{ type: "confirm" as const, title: "Built-in brain answered", lines: [note] }, ...(p.cards ?? [])] : p.cards;
+    useDemo.getState().patchChat(id, { text: p.reply, streaming: false, running: false, cards, chips: p.chips });
   } finally {
     busy = false;
   }
@@ -90,6 +135,12 @@ export async function approveCard(msgId: string, idx: number) {
   if (!card || card.type !== "approval" || card.state !== "pending") return;
   setCard(msgId, idx, { ...card, state: "approved" });
   const isAd = card.approvalId.includes("-ad-");
+  if (card.approvalId.includes("-buy-")) {
+    useDemo.getState().log(`You approved: ${card.title} — order sent to the supplier`, "site");
+    const m0 = useDemo.getState().chat.find((x) => x.id === msgId);
+    useDemo.getState().patchChat(msgId, { cards: [...(m0?.cards ?? []), { type: "progress", label: "Order placed", value: 1, done: true, result: `${card.detail} · arrives tomorrow morning` }] });
+    return;
+  }
   const s = useDemo.getState();
   s.log(`You approved: ${card.title}`, isAd ? "ad" : "campaign");
 

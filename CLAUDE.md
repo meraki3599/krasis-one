@@ -4,7 +4,7 @@ Frontend-only, high-fidelity prototype of Krasis One ("Your whole growth team, i
 
 This folder is self-contained. The repository root is the live krasis.in studio site (static HTML) — never touch files outside `krasis-one/` for this project.
 
-**Status:** Phase 1 in progress, Gallery OS design system (brief v2). Built: wallpapers, tokens, smoked glass, desktop window manager (menu bar, main window + sidebar with counts/usage, side windows, toolbar dock, Talk-to-Krasis-One bar, ⌘K), Home, Chat with agent simulator + agent graph, mobile shell. Approvals, Inbox (take-over, 24h window, customer panel) and Bookings (drag timeline, list, detail) built. Next: Orders, Customers, Campaigns.
+**Status:** Installable app (PWA, app-only shell: sidebar + top bar + content, no desktop simulation). Built: Home, Chat (live Claude brain with the owner's own key, scripted fallback), Approvals, Inbox, Bookings, Calendar, Calls, Opportunities, Quotes, Jobs, Dispatch, Time tracking, Revenue, Invoices, Expenses, Job profit, Vans & stock, Compliance, Customer portal, Clean data, Everything it does, Settings, Help. Placeholders: Orders, Customers, Campaigns, Creatives, Ads, Reviews, Website, Reports, Automations. Deployed to GitHub Pages from `gh-pages` (`pnpm build:pages`).
 
 ## Stack
 Next.js (App Router) · React · TypeScript strict · Tailwind v4 over CSS-variable tokens · Radix primitives (restyled) · Motion · GSAP + ScrollTrigger + Lenis (marketing + demo sites only) · Zustand + persist (mock DB) · TanStack Query · zod · visx · lucide-react · date-fns + @date-fns/tz (Asia/Kolkata) · next-intl (EN/HI/MR, no locale routing) · Vitest · Playwright.
@@ -34,7 +34,7 @@ Next.js (App Router) · React · TypeScript strict · Tailwind v4 over CSS-varia
 - Logo: only the supplied files in `public/brand/` (wordmark + "K one" icon). Never redraw.
 
 ## Never do (brief §14)
-- No backend, database, route handlers/server actions with data, or real third-party API calls.
+- No backend, database, route handlers/server actions with data, or real third-party API calls. One exception: the optional live brain (`lib/ai/`) calls the Claude API straight from the browser with a key the owner pastes in Settings; it is kept only in localStorage and never committed. The model is picked at runtime from the account's model list. Without a key the scripted engine answers.
 - No Apple logos, SF Symbols, bundled Apple fonts; no copied Apple/WhatsApp screens or branding.
 - No pure black backgrounds or pure white body text.
 - No screen that looks like a default component-library template.
