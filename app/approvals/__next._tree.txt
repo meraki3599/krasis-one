@@ -1,6 +1,6 @@
-:HL["/krasis-one/_next/static/chunks/10nhm35qgn3lm.css","style"]
+:HL["/krasis-one/_next/static/chunks/09a810wqoaeii.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"approvals","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"app","h":96,"c":"$Q2"}]]
-0:{"b":"wJJGmnJDh-b14195mbcsv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"QNbyXfaK9NTimyzHoYe-E","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
