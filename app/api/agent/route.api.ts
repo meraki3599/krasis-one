@@ -125,7 +125,10 @@ export async function POST(req: Request) {
     });
     return new Response(stream.toReadableStream(), { headers: { ...headers, "content-type": "text/event-stream", "cache-control": "no-store" } });
   } catch (e) {
-    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return fail(502, "The server's AI credentials were rejected.");
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
+      console.error("agent: credentials rejected", e.status, e.message);
+      return fail(502, "The server's AI credentials were rejected.");
+    }
     if (e instanceof Anthropic.RateLimitError) return fail(429, "Claude is busy right now — try again in a moment.");
     if (e instanceof Anthropic.APIError) {
       console.error("agent: upstream error", e.status, e.message);
