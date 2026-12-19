@@ -1,4 +1,4 @@
-:HL["/krasis-one/_next/static/chunks/09a810wqoaeii.css","style"]
+:HL["/krasis-one/_next/static/chunks/1vz7i2xo1nqjg.css","style"]
 :HC["/",""]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"QNbyXfaK9NTimyzHoYe-E","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"iCe3XZ8iS3oaxT_vSL5ks","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
